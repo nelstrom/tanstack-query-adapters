@@ -1,2 +1,3 @@
 export { Query } from './query';
-export type { QueryOptions } from './types';
+export { Mutation } from './mutation';
+export type { QueryOptions, MutationOptions } from './types';
