@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@tanstack/query-core": "^5.81.5",
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "@esm-bundle/chai": "^4.3.4-fix.0",
+    "@open-wc/testing": "^4.0.0",
+    "@types/mocha": "^10.0.10",
+    "sinon": "^21.0.0"
+  }
+}

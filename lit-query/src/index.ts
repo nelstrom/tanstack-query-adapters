@@ -1,1 +1,2 @@
-// Main entry point
+export { Query } from './query';
+export type { QueryOptions } from './types';
