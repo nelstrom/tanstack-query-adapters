@@ -1,6 +1,6 @@
+import { vitePlugin } from '@remcovaes/web-test-runner-vite-plugin';
+
 export default {
-  files: 'tests/**/*.test.ts',
-  nodeResolve: {
-    modulesDir: 'node_modules'
-  },
+  files: ['tests/**/*.test.ts'],
+  plugins: [vitePlugin()],
 };

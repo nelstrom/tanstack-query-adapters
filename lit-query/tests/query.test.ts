@@ -10,7 +10,7 @@ import {
   QueryObserverResult
 } from '@tanstack/query-core';
 import { assert } from '@esm-bundle/chai';
-import { fixture, defineCE } from '@open-wc/testing';
+import { fixture, defineCE, waitUntil } from '@open-wc/testing';
 import sinon from 'sinon';
 
 @customElement('test-component')
@@ -18,7 +18,7 @@ class TestComponent extends LitElement {
   queryKey: string = 'test';
   query = new Query<string, Error, string, QueryKey>(this, {
     queryKey: [this.queryKey],
-    queryFn: () => Promise.resolve('test data'),
+    queryFn: () => new Promise(resolve => setTimeout(() => resolve('test data'), 10)),
   });
 
   override render() {
@@ -26,23 +26,21 @@ class TestComponent extends LitElement {
   }
 }
 
-defineCE(TestComponent);
-
 describe('Query', () => {
   it('initializes with the correct initial state', async () => {
-    const el = await fixture<TestComponent>('<test-component></test-component>');
+    const tag = defineCE(class extends TestComponent {});
+    const el = await fixture<TestComponent>(`<${tag}></${tag}>`);
     assert.equal(el.query.status, 'pending');
   });
 
   it('updates its state on successful data fetching', async () => {
-    const el = await fixture<TestComponent>('<test-component></test-component>');
-    await el.updateComplete;
-    assert.equal(el.query.status, 'success');
+    const tag = defineCE(class extends TestComponent {});
+    const el = await fixture<TestComponent>(`<${tag}></${tag}>`);
+    await waitUntil(() => el.query.status === 'success');
     assert.equal(el.query.data, 'test data');
   });
 
   it('updates its state on query failure', async () => {
-    @customElement('error-component')
     class ErrorComponent extends LitElement {
       queryKey: string = 'error';
       query = new Query<never, Error, never, QueryKey>(this, {
@@ -55,15 +53,15 @@ describe('Query', () => {
       }
     }
 
-    defineCE(ErrorComponent);
-    const el = await fixture<ErrorComponent>('<error-component></error-component>');
-    await el.updateComplete;
-    assert.equal(el.query.status, 'error');
+    const tag = defineCE(ErrorComponent);
+    const el = await fixture<ErrorComponent>(`<${tag}></${tag}>`);
+    await waitUntil(() => el.query.status === 'error', '', { timeout: 2000 });
     assert.equal(el.query.error?.message, 'test error');
   });
 
   it('unsubscribes from the QueryObserver when disconnected', async () => {
-    const el = await fixture<TestComponent>('<test-component></test-component>');
+    const tag = defineCE(class extends TestComponent {});
+    const el = await fixture<TestComponent>(`<${tag}></${tag}>`);
     const observer = (el.query as any).observer as QueryObserver;
     const destroySpy = sinon.spy(observer, 'destroy');
     el.disconnectedCallback();
