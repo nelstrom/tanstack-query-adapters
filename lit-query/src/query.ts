@@ -17,14 +17,17 @@ export class Query<TQueryFnData, TError, TData, TQueryKey extends QueryKey = Que
   ) {
     (this.host = host).addController(this);
     this.options = options;
-    this.observer = new QueryObserver<TQueryFnData, TError, TData, TQueryKey>(
+    const queryClient =
+      (this.host as any).client ||
       new QueryClient({
         defaultOptions: {
           queries: {
             retry: false,
           },
         },
-      }),
+      });
+    this.observer = new QueryObserver<TQueryFnData, TError, TData, TQueryKey>(
+      queryClient,
       this.options
     );
   }
