@@ -8,7 +8,8 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "rollup -c",
-    "test": "web-test-runner"
+    "test": "web-test-runner",
+    "start": "wds --config web-dev-server.config.mjs --node-resolve --open demo/index.html --watch"
   },
   "dependencies": {
     "@tanstack/query-core": "^5.51.1",
@@ -16,6 +17,8 @@
   },
   "devDependencies": {
     "@web/dev-server-esbuild": "^1.0.2",
+    "@web/dev-server-rollup": "^0.6.1",
+    "@rollup/plugin-replace": "^5.0.7",
     "@remcovaes/web-test-runner-vite-plugin": "^1.2.2",
     "@rollup/plugin-typescript": "^12.1.4",
     "@types/chai": "^4.3.11",

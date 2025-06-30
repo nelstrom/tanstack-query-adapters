@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>lit-query Demo</title>
+    <script type="module" src="./todos.js"></script>
+  </head>
+  <body>
+    <h1>lit-query Demo</h1>
+
+    <section>
+      <h2>Query-only Component</h2>
+      <todos-list></todos-list>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Mutation-only Component</h2>
+      <add-todo></add-todo>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Combined Query & Mutation Component</h2>
+      <todos-manager></todos-manager>
+    </section>
+  </body>
+</html>
