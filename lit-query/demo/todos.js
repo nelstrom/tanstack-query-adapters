@@ -81,6 +81,9 @@ export class AddTodo extends LitElement {
 
   mutation = new Mutation(this, {
     mutationFn: createTodo,
+    onSuccess: () => {
+      return this.client.invalidateQueries({ queryKey: ['todos'] });
+    },
   });
 
   _handleSubmit(event) {
