@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Provider Demo</title>
+  </head>
+  <body>
+    <script type="module">
+      import { QueryClient } from '@tanstack/query-core';
+      import { QueryClientProvider } from '../dist/index.mjs';
+      import './todos-provider.js';
+
+      const queryClient = new QueryClient();
+
+      const provider = new QueryClientProvider();
+      provider.client = queryClient;
+
+      const app = document.createElement('todos-manager-provider');
+      provider.appendChild(app);
+      document.body.appendChild(provider);
+    </script>
+  </body>
+</html>

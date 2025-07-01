@@ -9,7 +9,8 @@
   "scripts": {
     "build": "rollup -c",
     "test": "web-test-runner",
-    "start": "wds --config web-dev-server.config.mjs --node-resolve --open demo/index.html --watch"
+    "start": "wds --config web-dev-server.config.mjs --node-resolve --open demo/index.html --watch",
+    "start:provider": "wds --node-resolve --open demo/index-provider.html --watch"
   },
   "dependencies": {
     "@tanstack/query-core": "^5.51.1",
