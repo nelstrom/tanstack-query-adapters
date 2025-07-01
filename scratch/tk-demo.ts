@@ -40,16 +40,14 @@ export class LitApp extends LitElement {
   unsubscribe?: () => void;
 
   @property()
-  result = this.observer.getOptimisticResult(
-    defaultedOptions
-  );
+  result = this.observer.getOptimisticResult(defaultedOptions);
 
   connectedCallback() {
     super.connectedCallback();
 
     this.unsubscribe = this.observer.subscribe(() => {
       console.log("updated");
-      this.result = this.observer.getCurrentResult();
+      this.result = this.observer.trackResult(this.observer.getCurrentResult());
     });
   }
 
@@ -61,14 +59,17 @@ export class LitApp extends LitElement {
   render() {
     const { data, isFetching, isPending, error } = this.result;
 
-    if (isPending) return 'Loading...';
+    if (isPending) return "Loading...";
 
-    if (error) return 'An error has occurred ' + error.message;
+    if (error) return "An error has occurred " + error.message;
 
     return html`
       <div>
         <h1>${data.name}</h1>
         <p>${data.description}</p>
+        <strong>${data.subscribers_count}</strong>
+        <strong>${data.stargazer_count}</strong>
+        <strong>${data.forks_count}</strong>
       </div>
     `;
   }
