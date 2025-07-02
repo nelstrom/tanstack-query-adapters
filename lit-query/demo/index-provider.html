@@ -4,19 +4,21 @@
     <title>Provider Demo</title>
   </head>
   <body>
+    <query-client-provider>
+      <todos-manager-provider></todos-manager-provider>
+    </query-client-provider>
+
     <script type="module">
       import { QueryClient } from '@tanstack/query-core';
-      import { QueryClientProvider } from '../dist/index.mjs';
+      import '../dist/index.mjs';
       import './todos-provider.js';
 
       const queryClient = new QueryClient();
 
-      const provider = new QueryClientProvider();
-      provider.client = queryClient;
-
-      const app = document.createElement('todos-manager-provider');
-      provider.appendChild(app);
-      document.body.appendChild(provider);
+      customElements.whenDefined('query-client-provider').then(() => {
+        const provider = document.querySelector('query-client-provider');
+        provider.client = queryClient;
+      });
     </script>
   </body>
 </html>

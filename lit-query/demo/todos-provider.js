@@ -1,7 +1,6 @@
 import { LitElement, html } from 'lit';
-import { consume } from '@lit/context';
-import { queryClientContext } from '../dist/context.js';
-import { Query, Mutation } from '../dist/index.mjs';
+import { ContextConsumer } from '@lit/context';
+import { Query, Mutation, queryClientContext } from '../dist/index.mjs';
 
 // 1. Create a mock database
 let todos = [
@@ -37,41 +36,53 @@ const createTodo = async (title) => {
 // =================================================================
 
 export class TodosManagerProvider extends LitElement {
-  constructor() {
-    super();
-    new consume(this, {
-      context: queryClientContext,
-      callback: (client) => {
-        this.client = client;
-      },
-      subscribe: true,
-    });
+  _clientConsumer = new ContextConsumer(this, {
+    context: queryClientContext,
+    subscribe: true,
+  });
+
+  query;
+  mutation;
+  client;
+
+  willUpdate() {
+    // Check if we have a client from the context and if the controllers
+    // haven't been initialized yet.
+    if (this._clientConsumer.value && !this.query) {
+      this.client = this._clientConsumer.value;
+
+      this.query = new Query(this, {
+        client: this.client,
+        queryKey: ['todos'],
+        queryFn: fetchTodos,
+      });
+
+      this.mutation = new Mutation(this, {
+        client: this.client,
+        mutationFn: createTodo,
+        onSuccess: () => {
+          return this.client.invalidateQueries({ queryKey: ['todos'] });
+        },
+      });
+    }
   }
-
-  query = new Query(this, {
-    queryKey: ['todos'],
-    queryFn: fetchTodos,
-  });
-
-  mutation = new Mutation(this, {
-    mutationFn: createTodo,
-    onSuccess: () => {
-      return this.client.invalidateQueries({ queryKey: ['todos'] });
-    },
-  });
 
   _handleSubmit(event) {
     event.preventDefault();
     const form = event.target;
     const formData = new FormData(form);
     const title = formData.get('title');
-    if (title) {
+    if (title && this.mutation) {
       this.mutation.mutate(title);
       form.reset();
     }
   }
 
   render() {
+    if (!this.query || !this.mutation) {
+      return html`<div>Initializing...</div>`;
+    }
+
     return html`
       <div>
         <h3>Combined Query & Mutation (Provider)</h3>
