@@ -2,15 +2,9 @@
 <html>
   <head>
     <title>Provider Demo</title>
-  </head>
-  <body>
-    <query-client-provider>
-      <todos-manager-provider></todos-manager-provider>
-    </query-client-provider>
-
     <script type="module">
       import { QueryClient } from '@tanstack/query-core';
-      import '../dist/index.mjs';
+      import '@nelstrom/lit-query';
       import './todos-provider.js';
 
       const queryClient = new QueryClient();
@@ -20,5 +14,10 @@
         provider.client = queryClient;
       });
     </script>
+  </head>
+  <body>
+    <query-client-provider>
+      <todos-manager-provider></todos-manager-provider>
+    </query-client-provider>
   </body>
 </html>

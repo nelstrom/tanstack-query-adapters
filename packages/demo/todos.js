@@ -1,6 +1,6 @@
 import { LitElement, html } from 'lit';
 import { QueryClient } from '@tanstack/query-core';
-import { Query, Mutation } from '../dist/index.mjs';
+import { Query, Mutation } from '@nelstrom/lit-query';
 
 // 1. Create a QueryClient instance
 export const queryClient = new QueryClient();

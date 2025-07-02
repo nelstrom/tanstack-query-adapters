@@ -1,6 +1,6 @@
 import { LitElement, html } from 'lit';
 import { ContextConsumer } from '@lit/context';
-import { Query, Mutation, queryClientContext } from '../dist/index.mjs';
+import { Query, Mutation, queryClientContext } from '@nelstrom/lit-query';
 
 // 1. Create a mock database
 let todos = [

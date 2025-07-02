@@ -1,16 +1,21 @@
 {
-  "name": "lit-query",
+  "name": "@nelstrom/lit-query",
   "type": "module",
   "version": "0.0.1",
   "description": "A Tanstack Query adapter for Lit",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "scripts": {
     "build": "rollup -c",
-    "test": "web-test-runner",
-    "start": "wds --config web-dev-server.config.mjs --node-resolve --open demo/index.html --watch",
-    "start:provider": "wds --node-resolve --open demo/index-provider.html --watch"
+    "test": "web-test-runner"
   },
   "dependencies": {
     "@tanstack/query-core": "^5.51.1",
@@ -32,6 +37,7 @@
     "mocha": "^11.7.1",
     "rollup": "^4.18.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.5.3"
+    "typescript": "^5.5.3",
+    "tslib": "^2.6.3"
   }
 }
