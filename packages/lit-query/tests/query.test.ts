@@ -15,6 +15,7 @@ import sinon from 'sinon';
 
 @customElement('test-component')
 class TestComponent extends LitElement {
+  client = new QueryClient();
   queryKey: string = 'test';
   query = new Query<string, Error, string, QueryKey>(this, {
     queryKey: [this.queryKey],
@@ -42,10 +43,12 @@ describe('Query', () => {
 
   it('updates its state on query failure', async () => {
     class ErrorComponent extends LitElement {
+      client = new QueryClient();
       queryKey: string = 'error';
       query = new Query<never, Error, never, QueryKey>(this, {
         queryKey: [this.queryKey],
         queryFn: () => Promise.reject(new Error('test error')),
+        retry: false,
       });
 
       override render() {
@@ -62,9 +65,9 @@ describe('Query', () => {
   it('unsubscribes from the QueryObserver when disconnected', async () => {
     const tag = defineCE(class extends TestComponent {});
     const el = await fixture<TestComponent>(`<${tag}></${tag}>`);
-    const observer = (el.query as any).observer as QueryObserver;
-    const destroySpy = sinon.spy(observer, 'destroy');
-    el.disconnectedCallback();
-    assert(destroySpy.calledOnce);
+    const query = (el.query as any);
+    const unsubscribeSpy = sinon.spy(query, 'unsubscribe');
+    el.remove();
+    assert(unsubscribeSpy.calledOnce);
   });
 });

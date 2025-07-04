@@ -39,7 +39,7 @@ export class Query<TQueryFnData, TError, TData, TQueryKey extends QueryKey = Que
         queryClient,
         this.options
       );
-      this.observer.subscribe((result: QueryObserverResult<TData, TError>) => {
+      this.unsubscribe = this.observer.subscribe((result: QueryObserverResult<TData, TError>) => {
         this.data = result.data;
         this.error = result.error ?? null;
         this.status = result.status;
@@ -49,7 +49,9 @@ export class Query<TQueryFnData, TError, TData, TQueryKey extends QueryKey = Que
     }
   }
 
+  private unsubscribe: () => void = () => {};
+
   hostDisconnected() {
-    this.observer?.destroy();
+    this.unsubscribe();
   }
 }

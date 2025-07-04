@@ -76,6 +76,8 @@ export class Mutation<
     variables: TVariables,
     options?: MutateOptions<TData, TError, TVariables, TContext>
   ) {
-    return this.observer?.mutate(variables, options);
+    return this.observer
+      ? this.observer.mutate(variables, options)
+      : Promise.reject(new Error('Mutation observer not initialized'));
   }
 }
