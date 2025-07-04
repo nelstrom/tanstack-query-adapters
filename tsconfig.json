@@ -17,7 +17,8 @@
     "*.ts",
     "packages/**/*.ts",
     "packages/**/*.js",
-    "packages/**/*.html"
+    "packages/**/*.html",
+    "prettier.config.mjs"
   ],
   "exclude": ["node_modules", "dist", "inspiration"]
 }
