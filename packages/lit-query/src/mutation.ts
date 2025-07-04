@@ -15,7 +15,8 @@ export class Mutation<
   TContext = unknown
 > implements ReactiveController {
   host: ReactiveControllerHost & LitElement;
-  observer: MutationObserver<TData, TError, TVariables, TContext>;
+  observer?: MutationObserver<TData, TError, TVariables, TContext>;
+  options: MutationObserverOptions<TData, TError, TVariables, TContext>;
   
   private unsubscribe: () => void = () => {};
 
@@ -32,29 +33,39 @@ export class Mutation<
     options: MutationObserverOptions<TData, TError, TVariables, TContext>
   ) {
     (this.host = host).addController(this);
-    const queryClient = (this.host as any).client || new QueryClient({
-      defaultOptions: {
-        mutations: {
-          retry: false,
-        },
-      },
-    });
-    this.observer = new MutationObserver(queryClient, options);
+    this.options = options;
   }
 
   hostConnected() {
-    this.unsubscribe = this.observer.subscribe(
-      (result: MutationObserverResult<TData, TError, TVariables, TContext>) => {
-        this.status = result.status;
-        this.data = result.data;
-        this.error = result.error;
-        this.isPending = result.isPending;
-        this.isSuccess = result.isSuccess;
-        this.isError = result.isError;
-        this.isIdle = result.isIdle;
-        this.host.requestUpdate();
-      }
-    );
+    this.tryInitializeObserver();
+  }
+
+  hostUpdated() {
+    this.tryInitializeObserver();
+  }
+
+  private tryInitializeObserver() {
+    if (this.observer) {
+      return;
+    }
+
+    const queryClient = (this.host as any).client as QueryClient | undefined;
+
+    if (queryClient) {
+      this.observer = new MutationObserver(queryClient, this.options);
+      this.unsubscribe = this.observer.subscribe(
+        (result: MutationObserverResult<TData, TError, TVariables, TContext>) => {
+          this.status = result.status;
+          this.data = result.data;
+          this.error = result.error;
+          this.isPending = result.isPending;
+          this.isSuccess = result.isSuccess;
+          this.isError = result.isError;
+          this.isIdle = result.isIdle;
+          this.host.requestUpdate();
+        }
+      );
+    }
   }
 
   hostDisconnected() {
@@ -65,6 +76,6 @@ export class Mutation<
     variables: TVariables,
     options?: MutateOptions<TData, TError, TVariables, TContext>
   ) {
-    return this.observer.mutate(variables, options);
+    return this.observer?.mutate(variables, options);
   }
 }

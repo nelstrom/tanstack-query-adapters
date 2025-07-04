@@ -3,7 +3,7 @@ import { QueryObserver, QueryObserverOptions, QueryKey, QueryClient, QueryObserv
 
 export class Query<TQueryFnData, TError, TData, TQueryKey extends QueryKey = QueryKey> implements ReactiveController {
   host: ReactiveControllerHost & LitElement;
-  observer: QueryObserver<TQueryFnData, TError, TData, TQueryKey>;
+  observer?: QueryObserver<TQueryFnData, TError, TData, TQueryKey>;
   options: QueryObserverOptions<TQueryFnData, TError, TData, TQueryKey>;
 
   data: TData | undefined;
@@ -17,32 +17,39 @@ export class Query<TQueryFnData, TError, TData, TQueryKey extends QueryKey = Que
   ) {
     (this.host = host).addController(this);
     this.options = options;
-    const queryClient =
-      (this.host as any).client ||
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            retry: false,
-          },
-        },
-      });
-    this.observer = new QueryObserver<TQueryFnData, TError, TData, TQueryKey>(
-      queryClient,
-      this.options
-    );
   }
 
   hostConnected() {
-    this.observer.subscribe((result: QueryObserverResult<TData, TError>) => {
-      this.data = result.data;
-      this.error = result.error ?? null;
-      this.status = result.status;
-      this.isFetching = result.isFetching;
-      this.host.requestUpdate();
-    });
+    this.tryInitializeObserver();
+  }
+
+  hostUpdated() {
+    this.tryInitializeObserver();
+  }
+
+  private tryInitializeObserver() {
+    if (this.observer) {
+      return;
+    }
+
+    const queryClient = (this.host as any).client as QueryClient | undefined;
+
+    if (queryClient) {
+      this.observer = new QueryObserver<TQueryFnData, TError, TData, TQueryKey>(
+        queryClient,
+        this.options
+      );
+      this.observer.subscribe((result: QueryObserverResult<TData, TError>) => {
+        this.data = result.data;
+        this.error = result.error ?? null;
+        this.status = result.status;
+        this.isFetching = result.isFetching;
+        this.host.requestUpdate();
+      });
+    }
   }
 
   hostDisconnected() {
-    this.observer.destroy();
+    this.observer?.destroy();
   }
 }

@@ -48,39 +48,32 @@ export class TodosManagerProvider extends LitElement {
   client?: QueryClient;
 
   @state()
-  query?: Query<Todo[], Error>;
+  query = new Query(this, {
+    queryKey: ['todos'],
+    queryFn: fetchTodos,
+  });
 
   @state()
-  mutation?: Mutation<Todo, Error, string>;
-
-  willUpdate(changed: Map<string, unknown>) {
-    if (changed.has('client') && this.client && !this.query) {
-      this.query = new Query(this, {
-        queryKey: ['todos'],
-        queryFn: fetchTodos,
-      });
-      this.mutation = new Mutation(this, {
-        mutationFn: createTodo,
-        onSuccess: () => {
-          return this.client?.invalidateQueries({ queryKey: ['todos'] });
-        },
-      });
-    }
-  }
+  mutation = new Mutation(this, {
+    mutationFn: createTodo,
+    onSuccess: () => {
+      return this.client?.invalidateQueries({ queryKey: ['todos'] });
+    },
+  });
 
   _handleSubmit(event: Event) {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
     const title = formData.get('title') as string;
-    if (title && this.mutation) {
+    if (title) {
       this.mutation.mutate(title);
       form.reset();
     }
   }
 
   render() {
-    if (!this.client || !this.query || !this.mutation) {
+    if (!this.client) {
       return html`<div>Initializing...</div>`;
     }
 
