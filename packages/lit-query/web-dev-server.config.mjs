@@ -1,7 +1,7 @@
-import { fromRollup } from '@web/dev-server-rollup';
-import replace from '@rollup/plugin-replace';
+import { fromRollup } from '@web/dev-server-rollup'
+import replace from '@rollup/plugin-replace'
 
-const replacePlugin = fromRollup(replace);
+const replacePlugin = fromRollup(replace)
 
 export default {
   plugins: [
@@ -10,4 +10,4 @@ export default {
       preventAssignment: true,
     }),
   ],
-};
+}

@@ -24,4 +24,3 @@ Examples of [Lit labs packages](https://github.com/lit/lit/tree/main/packages/la
 3. [observers](https://github.com/lit/lit/tree/main/packages/labs/observers)
 4. [signals](https://github.com/lit/lit/tree/main/packages/labs/signals)
 5. [task](https://github.com/lit/lit/tree/main/packages/labs/task) - this is probably most similar to what a Lit adapter would need to do
-

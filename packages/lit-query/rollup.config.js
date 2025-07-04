@@ -1,5 +1,5 @@
-import typescript from '@rollup/plugin-typescript';
-import replace from '@rollup/plugin-replace';
+import typescript from '@rollup/plugin-typescript'
+import replace from '@rollup/plugin-replace'
 
 export default {
   input: 'src/index.ts',
@@ -28,4 +28,4 @@ export default {
     'lit/decorators.js',
     '@tanstack/query-core',
   ],
-};
+}

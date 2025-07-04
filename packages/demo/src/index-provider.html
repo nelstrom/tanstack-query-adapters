@@ -1,18 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <title>Provider Demo</title>
     <script type="module">
-      import { QueryClient } from '@tanstack/query-core';
-      import '@nelstrom/lit-query';
-      import './todos-provider.ts';
+      import { QueryClient } from '@tanstack/query-core'
+      import '@nelstrom/lit-query'
+      import './todos-provider.ts'
 
-      const queryClient = new QueryClient();
+      const queryClient = new QueryClient()
 
       customElements.whenDefined('query-client-provider').then(() => {
-        const provider = document.querySelector('query-client-provider');
-        provider.client = queryClient;
-      });
+        const provider = document.querySelector('query-client-provider')
+        provider.client = queryClient
+      })
     </script>
   </head>
   <body>

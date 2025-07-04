@@ -26,9 +26,9 @@ It's good practice to create the client in its own module.
 
 ```typescript
 // src/query-client.ts
-import { QueryClient } from '@tanstack/query-core';
+import { QueryClient } from '@tanstack/query-core'
 
-export const queryClient = new QueryClient();
+export const queryClient = new QueryClient()
 ```
 
 ### Using the `Query` controller
@@ -39,26 +39,26 @@ Here's an example of a component that fetches and displays a list of todos.
 
 ```typescript
 // src/components/todos-list.ts
-import { LitElement, html } from 'lit';
-import { customElement } from 'lit/decorators.js';
-import { Query } from 'lit-query';
-import { queryClient } from '../query-client';
+import { LitElement, html } from 'lit'
+import { customElement } from 'lit/decorators.js'
+import { Query } from 'lit-query'
+import { queryClient } from '../query-client'
 
 interface Todo {
-  id: number;
-  title: string;
-  completed: boolean;
+  id: number
+  title: string
+  completed: boolean
 }
 
 const fetchTodos = async (): Promise<Todo[]> => {
   // Simulate a network delay
-  await new Promise((r) => setTimeout(r, 1000));
-  const response = await fetch('https://jsonplaceholder.typicode.com/todos');
+  await new Promise((r) => setTimeout(r, 1000))
+  const response = await fetch('https://jsonplaceholder.typicode.com/todos')
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    throw new Error('Network response was not ok')
   }
-  return response.json();
-};
+  return response.json()
+}
 
 @customElement('todos-list')
 export class TodosList extends LitElement {
@@ -66,24 +66,24 @@ export class TodosList extends LitElement {
     queryKey: ['todos'],
     queryFn: fetchTodos,
     client: queryClient,
-  });
+  })
 
   render() {
-    const { status, data, error } = this.query;
+    const { status, data, error } = this.query
 
     if (status.isLoading) {
-      return html`<div>Loading...</div>`;
+      return html`<div>Loading...</div>`
     }
 
     if (status.isError) {
-      return html`<div>Error: ${error.message}</div>`;
+      return html`<div>Error: ${error.message}</div>`
     }
 
     return html`
       <ul>
         ${data?.map((todo) => html`<li>${todo.title}</li>`)}
       </ul>
-    `;
+    `
   }
 }
 ```
@@ -118,19 +118,19 @@ This component shows a form to create a new todo.
 
 ```typescript
 // src/components/add-todo.ts
-import { LitElement, html } from 'lit';
-import { customElement } from 'lit/decorators.js';
-import { Mutation } from 'lit-query';
-import { queryClient } from '../query-client';
+import { LitElement, html } from 'lit'
+import { customElement } from 'lit/decorators.js'
+import { Mutation } from 'lit-query'
+import { queryClient } from '../query-client'
 
 interface Todo {
-  id: number;
-  title: string;
+  id: number
+  title: string
 }
 
 const createTodo = async (title: string): Promise<Todo> => {
   // Simulate a network delay
-  await new Promise((r) => setTimeout(r, 1000));
+  await new Promise((r) => setTimeout(r, 1000))
   const response = await fetch('https://jsonplaceholder.typicode.com/todos', {
     method: 'POST',
     body: JSON.stringify({
@@ -141,28 +141,28 @@ const createTodo = async (title: string): Promise<Todo> => {
     headers: {
       'Content-type': 'application/json; charset=UTF-8',
     },
-  });
+  })
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    throw new Error('Network response was not ok')
   }
-  return response.json();
-};
+  return response.json()
+}
 
 @customElement('add-todo')
 export class AddTodo extends LitElement {
   private mutation = new Mutation<Todo, Error, { title: string }>(this, {
     mutationFn: (variables) => createTodo(variables.title),
     client: queryClient,
-  });
+  })
 
   private _handleSubmit(event: SubmitEvent) {
-    event.preventDefault();
-    const form = event.target as HTMLFormElement;
-    const formData = new FormData(form);
-    const title = formData.get('title') as string;
+    event.preventDefault()
+    const form = event.target as HTMLFormElement
+    const formData = new FormData(form)
+    const title = formData.get('title') as string
     if (title) {
-      this.mutation.mutate({ title });
-      form.reset();
+      this.mutation.mutate({ title })
+      form.reset()
     }
   }
 
@@ -181,7 +181,7 @@ export class AddTodo extends LitElement {
         idle: () => html`<p>Ready to add a todo.</p>`,
         pending: () => html`<p>Creating todo...</p>`,
       })}
-    `;
+    `
   }
 }
 ```
@@ -194,24 +194,23 @@ This component displays a list of todos and allows adding new ones. When a new t
 
 ```typescript
 // src/components/todos-manager.ts
-import { LitElement, html } from 'lit';
-import { customElement } from 'lit/decorators.js';
-import { Query, Mutation } from 'lit-query';
-import { queryClient } from '../query-client';
+import { LitElement, html } from 'lit'
+import { customElement } from 'lit/decorators.js'
+import { Query, Mutation } from 'lit-query'
+import { queryClient } from '../query-client'
 
 interface Todo {
-  id: number;
-  title: string;
+  id: number
+  title: string
 }
 
 // (fetchTodos and createTodo functions are the same as in previous examples)
 const fetchTodos = async (): Promise<Todo[]> => {
   // ...
-};
+}
 const createTodo = async (title: string): Promise<Todo> => {
   // ...
-};
-
+}
 
 @customElement('todos-manager')
 export class TodosManager extends LitElement {
@@ -219,25 +218,25 @@ export class TodosManager extends LitElement {
     queryKey: ['todos'],
     queryFn: fetchTodos,
     client: queryClient,
-  });
+  })
 
   private mutation = new Mutation<Todo, Error, { title: string }>(this, {
     mutationFn: (variables) => createTodo(variables.title),
     onSuccess: () => {
       // Invalidate the 'todos' query to refetch the list
-      return queryClient.invalidateQueries({ queryKey: ['todos'] });
+      return queryClient.invalidateQueries({ queryKey: ['todos'] })
     },
     client: queryClient,
-  });
+  })
 
   private _handleSubmit(event: SubmitEvent) {
-    event.preventDefault();
-    const form = event.target as HTMLFormElement;
-    const formData = new FormData(form);
-    const title = formData.get('title') as string;
+    event.preventDefault()
+    const form = event.target as HTMLFormElement
+    const formData = new FormData(form)
+    const title = formData.get('title') as string
     if (title) {
-      this.mutation.mutate({ title });
-      form.reset();
+      this.mutation.mutate({ title })
+      form.reset()
     }
   }
 
@@ -268,9 +267,11 @@ export class TodosManager extends LitElement {
               ${data.map((todo) => html`<li>${todo.title}</li>`)}
             </ul>
           `,
-          error: (error) => html`<div>Error fetching todos: ${error.message}</div>`,
+          error: (error) =>
+            html`<div>Error fetching todos: ${error.message}</div>`,
         })}
       </div>
-    `;
+    `
   }
 }
+```

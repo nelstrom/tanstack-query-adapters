@@ -17,11 +17,7 @@ export default [
         'warn',
         {
           cspell: {
-            words: [
-              'lit-query',
-              'nelstrom',
-              'todos',
-            ],
+            words: ['lit-query', 'nelstrom', 'todos'],
           },
         },
       ],

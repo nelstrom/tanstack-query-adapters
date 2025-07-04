@@ -1,57 +1,71 @@
-import { ReactiveController, ReactiveControllerHost, LitElement } from 'lit';
-import { QueryObserver, QueryObserverOptions, QueryKey, QueryClient, QueryObserverResult } from '@tanstack/query-core';
+import { ReactiveController, ReactiveControllerHost, LitElement } from 'lit'
+import {
+  QueryObserver,
+  QueryObserverOptions,
+  QueryKey,
+  QueryClient,
+  QueryObserverResult,
+} from '@tanstack/query-core'
 
-export class Query<TQueryFnData, TError, TData, TQueryKey extends QueryKey = QueryKey> implements ReactiveController {
-  host: ReactiveControllerHost & LitElement;
-  observer?: QueryObserver<TQueryFnData, TError, TData, TQueryKey>;
-  options: QueryObserverOptions<TQueryFnData, TError, TData, TQueryKey>;
+export class Query<
+  TQueryFnData,
+  TError,
+  TData,
+  TQueryKey extends QueryKey = QueryKey,
+> implements ReactiveController
+{
+  host: ReactiveControllerHost & LitElement
+  observer?: QueryObserver<TQueryFnData, TError, TData, TQueryKey>
+  options: QueryObserverOptions<TQueryFnData, TError, TData, TQueryKey>
 
-  data: TData | undefined;
-  error: TError | null = null;
-  status: QueryObserverResult<TData, TError>['status'] = 'pending';
-  isFetching: QueryObserverResult<TData, TError>['isFetching'] = false;
+  data: TData | undefined
+  error: TError | null = null
+  status: QueryObserverResult<TData, TError>['status'] = 'pending'
+  isFetching: QueryObserverResult<TData, TError>['isFetching'] = false
 
   constructor(
     host: ReactiveControllerHost & LitElement,
-    options: QueryObserverOptions<TQueryFnData, TError, TData, TQueryKey>
+    options: QueryObserverOptions<TQueryFnData, TError, TData, TQueryKey>,
   ) {
-    (this.host = host).addController(this);
-    this.options = options;
+    ;(this.host = host).addController(this)
+    this.options = options
   }
 
   hostConnected() {
-    this.tryInitializeObserver();
+    this.tryInitializeObserver()
   }
 
   hostUpdated() {
-    this.tryInitializeObserver();
+    this.tryInitializeObserver()
   }
 
   private tryInitializeObserver() {
     if (this.observer) {
-      return;
+      return
     }
 
-    const queryClient = (this.host as any).client as QueryClient | undefined;
+    const queryClient = (this.host as any).client as QueryClient | undefined
 
     if (queryClient) {
       this.observer = new QueryObserver<TQueryFnData, TError, TData, TQueryKey>(
         queryClient,
-        this.options
-      );
-      this.unsubscribe = this.observer.subscribe((result: QueryObserverResult<TData, TError>) => {
-        this.data = result.data;
-        this.error = result.error ?? null;
-        this.status = result.status;
-        this.isFetching = result.isFetching;
-        this.host.requestUpdate();
-      });
+        this.options,
+      )
+      this.unsubscribe = this.observer.subscribe(
+        (result: QueryObserverResult<TData, TError>) => {
+          this.data = result.data
+          this.error = result.error ?? null
+          this.status = result.status
+          this.isFetching = result.isFetching
+          this.host.requestUpdate()
+        },
+      )
     }
   }
 
-  private unsubscribe: () => void = () => {};
+  private unsubscribe: () => void = () => {}
 
   hostDisconnected() {
-    this.unsubscribe();
+    this.unsubscribe()
   }
 }
