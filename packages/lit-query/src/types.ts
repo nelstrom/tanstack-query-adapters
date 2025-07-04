@@ -1,9 +1,9 @@
-import {
-  QueryObserverOptions,
-  QueryKey,
+import type {
   MutationObserverOptions,
+  QueryKey,
+  QueryObserverOptions,
 } from '@tanstack/query-core'
-import { LitElement } from 'lit'
+import type { LitElement } from 'lit'
 
 export type QueryOptions<
   TQueryFnData,

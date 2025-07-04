@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
 import { QueryClient } from '@tanstack/query-core'
-import { Query, Mutation } from '@nelstrom/lit-query'
+import { Mutation, Query } from '@nelstrom/lit-query'
 
 // Define a type for a Todo
 export type Todo = {
@@ -14,7 +14,7 @@ export type Todo = {
 export const queryClient = new QueryClient()
 
 // 2. Create a mock database
-let todos: Todo[] = [
+let todos: Array<Todo> = [
   { id: 1, title: 'Learn Lit', completed: true },
   { id: 2, title: 'Learn TanStack Query', completed: true },
   { id: 3, title: 'Build a demo app', completed: false },
@@ -22,7 +22,7 @@ let todos: Todo[] = [
 let nextTodoId = 4
 
 // 3. Implement mock API functions
-const fetchTodos = async (): Promise<Todo[]> => {
+const fetchTodos = async (): Promise<Array<Todo>> => {
   console.log('Fetching todos...')
   await new Promise((r) => setTimeout(r, 500))
   console.log('Fetched todos:', todos)

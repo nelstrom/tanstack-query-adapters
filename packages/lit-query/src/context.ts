@@ -1,7 +1,7 @@
 import { createContext, provide } from '@lit/context'
-import { QueryClient } from '@tanstack/query-core'
 import { LitElement, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
+import type { QueryClient } from '@tanstack/query-core'
 
 export const queryClientContext = createContext<QueryClient>(
   Symbol('query-client-context'),

@@ -1,9 +1,10 @@
-import { LitElement, html, TemplateResult } from 'lit'
+import { LitElement, html } from 'lit'
 import { customElement, property } from 'lit/decorators.js'
 import { QueryClient } from '@tanstack/query-core'
 import { assert, fixture, html as testHtml, waitUntil } from '@open-wc/testing'
 import sinon from 'sinon'
 import { Mutation } from '../src/mutation'
+import type { TemplateResult } from 'lit';
 
 type Post = {
   id: number
@@ -90,7 +91,7 @@ describe('Mutation', () => {
 
     assert.equal(el.mutation.status, 'error')
     assert.instanceOf(el.mutation.error, Error)
-    assert.equal((el.mutation.error as Error).message, 'Mutation failed')
+    assert.equal((el.mutation.error).message, 'Mutation failed')
   })
 
   it('should unsubscribe from the mutation observer when the host is disconnected', async () => {

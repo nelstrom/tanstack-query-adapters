@@ -1,11 +1,12 @@
-import { ReactiveController, ReactiveControllerHost, LitElement } from 'lit'
 import {
-  QueryObserver,
-  QueryObserverOptions,
-  QueryKey,
-  QueryClient,
-  QueryObserverResult,
+  QueryObserver
 } from '@tanstack/query-core'
+import type { LitElement, ReactiveController, ReactiveControllerHost } from 'lit'
+import type {
+  QueryClient,
+  QueryKey,
+  QueryObserverOptions,
+  QueryObserverResult} from '@tanstack/query-core';
 
 export class Query<
   TQueryFnData,

@@ -1,20 +1,21 @@
 import { LitElement, html } from 'lit'
 import { customElement } from 'lit/decorators.js'
-import { Query } from '../src/query'
 import {
   QueryClient,
   QueryObserver,
-  QueryKey,
   QueryObserverResult,
 } from '@tanstack/query-core'
 import { assert } from '@esm-bundle/chai'
-import { fixture, defineCE, waitUntil } from '@open-wc/testing'
+import { defineCE, fixture, waitUntil } from '@open-wc/testing'
 import sinon from 'sinon'
+import { Query } from '../src/query'
+import type {
+  QueryKey} from '@tanstack/query-core';
 
 @customElement('test-component')
 class TestComponent extends LitElement {
   client = new QueryClient()
-  queryKey: string = 'test'
+  queryKey = 'test'
   query = new Query<string, Error, string, QueryKey>(this, {
     queryKey: [this.queryKey],
     queryFn: () =>
@@ -43,7 +44,7 @@ describe('Query', () => {
   it('updates its state on query failure', async () => {
     class ErrorComponent extends LitElement {
       client = new QueryClient()
-      queryKey: string = 'error'
+      queryKey = 'error'
       query = new Query<never, Error, never, QueryKey>(this, {
         queryKey: [this.queryKey],
         queryFn: () => Promise.reject(new Error('test error')),
