@@ -1,12 +1,20 @@
 import { LitElement, html } from 'lit';
+import { customElement, state } from 'lit/decorators.js';
 import { QueryClient } from '@tanstack/query-core';
 import { Query, Mutation } from '@nelstrom/lit-query';
+
+// Define a type for a Todo
+export type Todo = {
+  id: number;
+  title: string;
+  completed: boolean;
+};
 
 // 1. Create a QueryClient instance
 export const queryClient = new QueryClient();
 
 // 2. Create a mock database
-let todos = [
+let todos: Todo[] = [
   { id: 1, title: 'Learn Lit', completed: true },
   { id: 2, title: 'Learn TanStack Query', completed: true },
   { id: 3, title: 'Build a demo app', completed: false },
@@ -14,17 +22,17 @@ let todos = [
 let nextTodoId = 4;
 
 // 3. Implement mock API functions
-const fetchTodos = async () => {
+const fetchTodos = async (): Promise<Todo[]> => {
   console.log('Fetching todos...');
   await new Promise((r) => setTimeout(r, 500));
   console.log('Fetched todos:', todos);
   return [...todos];
 };
 
-const createTodo = async (title) => {
+const createTodo = async (title: string): Promise<Todo> => {
   console.log('Creating todo:', title);
   await new Promise((r) => setTimeout(r, 500));
-  const newTodo = {
+  const newTodo: Todo = {
     id: nextTodoId++,
     title,
     completed: false,
@@ -38,9 +46,11 @@ const createTodo = async (title) => {
 // Component demonstrating the Query controller
 // =================================================================
 
+@customElement('todos-list')
 export class TodosList extends LitElement {
   client = queryClient;
 
+  @state()
   query = new Query(this, {
     queryKey: ['todos'],
     queryFn: fetchTodos,
@@ -70,15 +80,16 @@ export class TodosList extends LitElement {
     `;
   }
 }
-customElements.define('todos-list', TodosList);
 
 // =================================================================
 // Component demonstrating the Mutation controller
 // =================================================================
 
+@customElement('add-todo')
 export class AddTodo extends LitElement {
   client = queryClient;
 
+  @state()
   mutation = new Mutation(this, {
     mutationFn: createTodo,
     onSuccess: () => {
@@ -86,11 +97,11 @@ export class AddTodo extends LitElement {
     },
   });
 
-  _handleSubmit(event) {
+  _handleSubmit(event: Event) {
     event.preventDefault();
-    const form = event.target;
+    const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const title = formData.get('title');
+    const title = formData.get('title') as string;
     if (title) {
       this.mutation.mutate(title);
       form.reset();
@@ -125,20 +136,22 @@ export class AddTodo extends LitElement {
     `;
   }
 }
-customElements.define('add-todo', AddTodo);
 
 // =================================================================
 // Component combining Query and Mutation
 // =================================================================
 
+@customElement('todos-manager')
 export class TodosManager extends LitElement {
   client = queryClient;
 
+  @state()
   query = new Query(this, {
     queryKey: ['todos'],
     queryFn: fetchTodos,
   });
 
+  @state()
   mutation = new Mutation(this, {
     mutationFn: createTodo,
     onSuccess: () => {
@@ -146,11 +159,11 @@ export class TodosManager extends LitElement {
     },
   });
 
-  _handleSubmit(event) {
+  _handleSubmit(event: Event) {
     event.preventDefault();
-    const form = event.target;
+    const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const title = formData.get('title');
+    const title = formData.get('title') as string;
     if (title) {
       this.mutation.mutate(title);
       form.reset();
@@ -201,4 +214,3 @@ export class TodosManager extends LitElement {
     `;
   }
 }
-customElements.define('todos-manager', TodosManager);

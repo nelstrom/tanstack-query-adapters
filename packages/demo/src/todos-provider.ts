@@ -1,9 +1,12 @@
 import { LitElement, html } from 'lit';
-import { ContextConsumer } from '@lit/context';
+import { customElement, property, state } from 'lit/decorators.js';
+import { consume, Context } from '@lit/context';
 import { Query, Mutation, queryClientContext } from '@nelstrom/lit-query';
+import type { QueryClient } from '@tanstack/query-core';
+import type { Todo } from './todos.js';
 
 // 1. Create a mock database
-let todos = [
+let todos: Todo[] = [
   { id: 1, title: 'Learn Lit', completed: true },
   { id: 2, title: 'Learn TanStack Query', completed: true },
   { id: 3, title: 'Build a demo app', completed: false },
@@ -11,17 +14,17 @@ let todos = [
 let nextTodoId = 4;
 
 // 2. Implement mock API functions
-const fetchTodos = async () => {
+const fetchTodos = async (): Promise<Todo[]> => {
   console.log('Fetching todos...');
   await new Promise((r) => setTimeout(r, 500));
   console.log('Fetched todos:', todos);
   return [...todos];
 };
 
-const createTodo = async (title) => {
+const createTodo = async (title: string): Promise<Todo> => {
   console.log('Creating todo:', title);
   await new Promise((r) => setTimeout(r, 500));
-  const newTodo = {
+  const newTodo: Todo = {
     id: nextTodoId++,
     title,
     completed: false,
@@ -35,51 +38,42 @@ const createTodo = async (title) => {
 // Component combining Query and Mutation, using context
 // =================================================================
 
+@customElement('todos-manager-provider')
 export class TodosManagerProvider extends LitElement {
-  _clientConsumer = new ContextConsumer(this, {
-    context: queryClientContext,
+  @consume({
+    context: queryClientContext as Context<unknown, QueryClient>,
     subscribe: true,
+  })
+  @property({ attribute: false })
+  client?: QueryClient;
+
+  @state()
+  query = new Query(this, {
+    queryKey: ['todos'],
+    queryFn: fetchTodos,
   });
 
-  query;
-  mutation;
-  client;
+  @state()
+  mutation = new Mutation(this, {
+    mutationFn: createTodo,
+    onSuccess: () => {
+      return this.client?.invalidateQueries({ queryKey: ['todos'] });
+    },
+  });
 
-  willUpdate() {
-    // Check if we have a client from the context and if the controllers
-    // haven't been initialized yet.
-    if (this._clientConsumer.value && !this.query) {
-      this.client = this._clientConsumer.value;
-
-      this.query = new Query(this, {
-        client: this.client,
-        queryKey: ['todos'],
-        queryFn: fetchTodos,
-      });
-
-      this.mutation = new Mutation(this, {
-        client: this.client,
-        mutationFn: createTodo,
-        onSuccess: () => {
-          return this.client.invalidateQueries({ queryKey: ['todos'] });
-        },
-      });
-    }
-  }
-
-  _handleSubmit(event) {
+  _handleSubmit(event: Event) {
     event.preventDefault();
-    const form = event.target;
+    const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const title = formData.get('title');
-    if (title && this.mutation) {
+    const title = formData.get('title') as string;
+    if (title) {
       this.mutation.mutate(title);
       form.reset();
     }
   }
 
   render() {
-    if (!this.query || !this.mutation) {
+    if (!this.client) {
       return html`<div>Initializing...</div>`;
     }
 
@@ -126,4 +120,3 @@ export class TodosManagerProvider extends LitElement {
     `;
   }
 }
-customElements.define('todos-manager-provider', TodosManagerProvider);
