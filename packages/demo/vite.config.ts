@@ -1,7 +1,7 @@
-import { defineConfig } from 'vite'
-import { nodeResolve } from '@rollup/plugin-node-resolve'
-import commonjs from '@rollup/plugin-commonjs'
-import { resolve } from 'path'
+import { defineConfig } from 'vite';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import { resolve } from 'path';
 
 export default defineConfig({
   root: 'src',
@@ -16,4 +16,4 @@ export default defineConfig({
     },
   },
   plugins: [],
-})
+});

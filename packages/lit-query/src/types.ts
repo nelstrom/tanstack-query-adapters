@@ -2,8 +2,8 @@ import type {
   MutationObserverOptions,
   QueryKey,
   QueryObserverOptions,
-} from '@tanstack/query-core'
-import type { LitElement } from 'lit'
+} from '@tanstack/query-core';
+import type { LitElement } from 'lit';
 
 export type QueryOptions<
   TQueryFnData,
@@ -11,8 +11,8 @@ export type QueryOptions<
   TData,
   TQueryKey extends QueryKey = QueryKey,
 > = QueryObserverOptions<TQueryFnData, TError, TData, TQueryKey> & {
-  host: LitElement
-}
+  host: LitElement;
+};
 
 export type MutationOptions<
   TData = unknown,
@@ -20,5 +20,5 @@ export type MutationOptions<
   TVariables = void,
   TContext = unknown,
 > = MutationObserverOptions<TData, TError, TVariables, TContext> & {
-  host: LitElement
-}
+  host: LitElement;
+};

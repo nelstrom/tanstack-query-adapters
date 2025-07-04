@@ -32,9 +32,9 @@ We will use [Vite](https://vitejs.dev/) as the build tool. Vite is a fast and li
 Create a `vite.config.ts` file in `packages/demo` with the following content:
 
 ```typescript
-import { defineConfig } from 'vite'
-import { nodeResolve } from '@rollup/plugin-node-resolve'
-import commonjs from '@rollup/plugin-commonjs'
+import { defineConfig } from 'vite';
+import { nodeResolve } from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
 
 export default defineConfig({
   build: {
@@ -44,7 +44,7 @@ export default defineConfig({
     },
   },
   plugins: [],
-})
+});
 ```
 
 This configuration will:
