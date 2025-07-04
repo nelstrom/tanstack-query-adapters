@@ -9,8 +9,7 @@ import { assert } from '@esm-bundle/chai'
 import { defineCE, fixture, waitUntil } from '@open-wc/testing'
 import sinon from 'sinon'
 import { Query } from '../src/query'
-import type {
-  QueryKey} from '@tanstack/query-core';
+import type { QueryKey } from '@tanstack/query-core'
 
 @customElement('test-component')
 class TestComponent extends LitElement {

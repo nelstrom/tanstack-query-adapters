@@ -1,13 +1,16 @@
-import {
-  MutationObserver
-} from '@tanstack/query-core'
-import type { LitElement, ReactiveController, ReactiveControllerHost } from 'lit'
+import { MutationObserver } from '@tanstack/query-core'
+import type {
+  LitElement,
+  ReactiveController,
+  ReactiveControllerHost,
+} from 'lit'
 import type {
   MutateOptions,
   MutationObserverOptions,
   MutationObserverResult,
   MutationStatus,
-  QueryClient} from '@tanstack/query-core';
+  QueryClient,
+} from '@tanstack/query-core'
 
 export class Mutation<
   TData = unknown,

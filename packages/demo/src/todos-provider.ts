@@ -2,7 +2,7 @@ import { LitElement, html } from 'lit'
 import { customElement, property, state } from 'lit/decorators.js'
 import { consume } from '@lit/context'
 import { Mutation, Query, queryClientContext } from '@nelstrom/lit-query'
-import type { Context } from '@lit/context';
+import type { Context } from '@lit/context'
 import type { QueryClient } from '@tanstack/query-core'
 import type { Todo } from './todos.js'
 

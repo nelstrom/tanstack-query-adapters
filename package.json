@@ -7,7 +7,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
-    "lint": "node --max-old-space-size=4096 ./node_modules/eslint/bin/eslint.js .",
+    "lint": "eslint .",
     "format": "prettier --write ."
   },
   "license": "MIT",
